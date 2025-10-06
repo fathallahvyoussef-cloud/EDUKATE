@@ -1,0 +1,61 @@
+<div class="jumbotron jumbotron-fluid position-relative overlay-bottom" style="margin-bottom: 90px;">
+    <div class="container text-center my-5 py-5">
+        <h1 class="text-white mt-4 mb-4">{{title}} course</h1>
+
+    </div>
+</div>
+
+<div class="container">
+    <form action="" [formGroup]="myGroup">
+        <div class="row">
+            <div class="col-lg-12">
+
+                
+                <div class="form-group mb-3">
+                    <input formControlName="idTeacher" class="form-control border-primary" value="1234" type="text"   readonly>
+                </div>
+
+                <div class="form-group form-floating mb-3">
+                    <input [readonly]="readOnly" type="text" formControlName="name" class="form-control border-primary" id="floatingInput"
+                        style="padding: 30px 25px;" placeholder="Name">
+                    <label for="floatingInput"> Name</label>
+                </div>
+
+                <!-- validators -->
+                <div style="font-weight: bold;" class="text-danger" *ngIf="myGroup.controls['name'].invalid && myGroup.controls['name'].touched || myGroup.controls['name'].dirty ">
+                                         
+                    <div *ngIf="myGroup.controls['name'].errors?.['required']"> course name required*  </div>
+                    
+                </div>
+
+                <div class="form-group form-floating mb-3">
+                    <textarea [readonly]="readOnly" formControlName="description" id="description" class="form-control border-primary"></textarea>
+                    <label for="floatingInput"> description</label>
+                </div>
+
+                
+
+                <div class="row mb-5">
+                    <div class="col-lg-4">
+                        <label style="font-weight: bold;" for=""> duration : </label>
+                    </div>
+                    <div class="col-lg-4">
+                        <input [readonly]="readOnly" type="number" formControlName="duration" class="form-control border-primary">
+                    </div>
+                    <div class="col-lg-4">
+                        <select  name="" formControlName="period" class="form-control" id="">
+                            <option value=" day(s)">day(s)</option>
+                            <option value=" week(s)">week(s)</option>
+                            <option value=" month(s)">month(s)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="input-group-append d-flex justify-content-center">
+                    <button   *ngIf="this.title != 'View' " (click)="addEditCourse()" class="btn btn-primary px-4 px-lg-5"> {{title}} Course</button>
+                </div>
+                
+            </div>
+        </div>
+    </form>
+</div>

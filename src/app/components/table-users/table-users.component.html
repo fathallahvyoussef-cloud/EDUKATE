@@ -1,0 +1,60 @@
+<div class="container mb-3">
+	<input (click)="currentPage = 1 + 0" class="w-100" type="text" [(ngModel)]="search" placeholder="search item">
+</div>
+
+
+
+<table class="table table-striped mt-4">
+	<thead>
+		<tr>
+			<th scope="col">#</th>
+			<th scope="col">Image</th>
+			<th scope="col">first Name</th>
+			<th scope="col">last name</th>
+			<th scope="col">Adresse </th>
+			<th scope="col">Actions </th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr *ngFor="let u of paginatedItems | myFilter:search:['firstName','lastName','adresse']; let i=index ">
+			<th scope="row"></th>
+			<td>
+				<img [src]="u.image" width="75px" alt="u.image">
+			</td>
+			<td>
+				{{u.firstName}}
+			</td>
+			<td>
+				{{u.lastName}}
+			</td>
+			<td>
+				{{u.adresse}}
+			</td>
+			<td>
+				<input (click)="moveToEdit(u.role,u._id)" type="button" class="btn btn-warning btn-sm ml-3" value="EDIT" >
+				<input  (click)="deleteCourse(i,u._id)" type="button" class="btn btn-danger btn-sm ml-3" value="DELETE" >
+				<input (click)="courseInfo(u._id)"  type="button" class="btn btn-info btn-sm ml-3" value="VIEW" >
+                
+
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+
+
+<div   style="display: inline-flex; margin-left: 350px;">
+	<button class="form-control w-25 mr-3" (click)="currentPage = currentPage - 1"
+		[disabled]="currentPage === 1"> <== </button>
+
+
+	<div *ngFor="let num of range">
+		<button class="mr-3" (click)="currentPage = 1 + num-1">{{num}}</button>
+	</div>
+
+
+	<button class="form-control w-25" (click)="currentPage = currentPage + 1"
+		[disabled]="currentPage === totalPages"> ==> </button>
+</div>
+
+

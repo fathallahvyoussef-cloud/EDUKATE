@@ -1,0 +1,128 @@
+<div class="col-lg-6">
+    <form action="#" [formGroup]="SignupForm">
+        <div class="form-group form-floating mb-3" >
+            <input type="text" formControlName="firstName"    class="form-control border-primary"   id="floatingInput"
+                style="padding: 30px 25px;" placeholder="First Name">
+            <label for="floatingInput"> First Name</label>
+        </div>
+        <!-- validators First Name-->
+        <div style="font-weight: bold;" class="text-danger" *ngIf="SignupForm.controls['firstName'].invalid && SignupForm.controls['firstName'].touched || SignupForm.controls['firstName'].dirty ">
+                
+            <div *ngIf="SignupForm.controls['firstName'].errors?.['minlength']"> min length 3*  </div>
+            <div *ngIf="SignupForm.controls['firstName'].errors?.['required']"> first Name required* </div>
+            <div *ngIf="SignupForm.controls['firstName'].errors?.['pattern']"> invalid First Name* </div>
+        </div>
+
+        <div class="form-group form-floating mb-3">
+            <input type="text" formControlName="lastName" class="form-control border-primary" id="floatingInput"
+                style="padding: 30px 25px;" placeholder="Last Name">
+            <label for="floatingInput"> Last Name </label>
+        </div>
+
+        <!-- validators last Name-->
+        <div style="font-weight: bold;" class="text-danger" *ngIf="SignupForm.controls['lastName'].invalid && SignupForm.controls['lastName'].touched || SignupForm.controls['lastName'].dirty ">
+                
+            <div *ngIf="SignupForm.controls['lastName'].errors?.['minlength']" > min length 3*  </div>
+            <div *ngIf="SignupForm.controls['lastName'].errors?.['required']"> last Name required* </div>
+            <div *ngIf="SignupForm.controls['lastName'].errors?.['pattern']"> invalid Last Name* </div>
+        </div>
+        
+
+        <div class="form-group form-floating mb-3">
+            <input type="email" formControlName="email" class="form-control border-primary" id="floatingInput"
+                style="padding: 30px 25px;" placeholder="Email">
+            <label for="floatingInput"> Email</label>
+        </div>
+
+        <!-- validators email-->
+        <div style="font-weight: bold;" class="text-danger" *ngIf="SignupForm.controls['email'].invalid && SignupForm.controls['email'].touched || SignupForm.controls['email'].dirty ">
+                
+            <div *ngIf="SignupForm.controls['email'].errors?.['required']"> email required* </div>
+            <div *ngIf="SignupForm.controls['email'].errors?.['email']"> invalid Email* </div>
+        </div>
+
+        <div class="form-group form-floating mb-3">
+            <input type="text" formControlName="phone" class="form-control border-primary" id="floatingInput"
+                style="padding: 30px 25px;" placeholder="Phone">
+            <label for="floatingInput"> Phone </label>
+        </div>
+        <!-- validators phone -->
+        <div style="font-weight: bold;" class="text-danger" *ngIf="SignupForm.controls['phone'].invalid && SignupForm.controls['phone'].touched || SignupForm.controls['phone'].dirty ">
+                
+            <div *ngIf="SignupForm.controls['phone'].errors?.['required']"> phone number required* </div>
+            <div *ngIf="SignupForm.controls['phone'].errors?.['pattern']"> invalid phone number* </div>
+        </div>
+
+
+        
+
+        <div class="form-group form-floating mb-3">
+            <input type="password" formControlName="password"  class="form-control border-primary" id="floatingInput"
+                style="padding: 30px 25px;" placeholder="password">
+            <label for="floatingInput">password</label>
+        </div>
+
+        <div style="font-weight: bold;" class="text-danger" *ngIf="SignupForm.controls['password'].invalid && SignupForm.controls['password'].touched || SignupForm.controls['password'].dirty ">
+                
+            <div *ngIf="SignupForm.controls['password'].errors?.['required']"> Password required* </div>
+        </div>
+
+        <div class="form-group form-floating mb-3">
+            <input type="text" formControlName="adresse" class="form-control border-primary" id="floatingInput"
+                style="padding: 30px 25px;" placeholder="Adresse">
+            <label for="floatingInput"> Adresse</label>
+        </div>
+
+        <div style="font-weight: bold;" class="text-danger" *ngIf="SignupForm.controls['adresse'].invalid && SignupForm.controls['adresse'].touched || SignupForm.controls['adresse'].dirty ">
+                
+            <div *ngIf="SignupForm.controls['adresse'].errors?.['required']">adresse required* </div>
+            <div *ngIf="SignupForm.controls['adresse'].errors?.['pattern']"> adresse invalid* </div>
+        </div>
+
+        <!-- photo -->
+        <div class="row">
+            <label for="">Photo :</label>
+        </div>
+        <button  accept="image/*" type="button" (click)="filePicker.click()" class="btn btn-success">UPLOAD IMAGE   </button>
+
+        <div class=" mb-3">
+            
+            <input hidden #filePicker (change)="onImageSelected($event)"  name="image" type="file">
+        </div>
+
+        <!-- validators -->
+        <div style="font-weight: bold;" class="text-danger" *ngIf="showError ">Photo required* </div>
+
+        <!-- CV -->
+        <div class=" mb-3">
+            <div class="row">
+                <label for="">CV :</label>
+            </div>
+            <input type="file">
+        </div>
+
+        <!-- speciality -->
+        <div class="form-group form-floating mb-3">
+            <input type="text" formControlName="speciality" class="form-control border-primary" id="floatingInput"
+                style="padding: 30px 25px;" placeholder="Speciality">
+            <label for="floatingInput"> Speciality</label>
+        </div>
+
+        <div style="font-weight: bold;" class="text-danger" *ngIf="SignupForm.controls['speciality'].invalid && SignupForm.controls['speciality'].touched || SignupForm.controls['speciality'].dirty ">
+                
+            <div *ngIf="SignupForm.controls['speciality'].errors?.['required']"> speciality required* </div>
+            <div *ngIf="SignupForm.controls['speciality'].errors?.['pattern']"> speciality Name* </div>
+        </div>
+
+        
+
+        <!-- cv -->
+        <div class="form-floating mb-3">
+
+        </div>
+
+        <div class="input-group-append">
+            <button class="btn btn-primary px-4 px-lg-5">Sign up</button>
+        </div>
+    </form>
+</div>

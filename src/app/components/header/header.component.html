@@ -1,0 +1,27 @@
+<div class="container-fluid p-0">
+    <nav class="navbar navbar-expand-lg bg-white navbar-light py-3 py-lg-0 px-lg-5">
+        <a href="index.html" class="navbar-brand ml-lg-3">
+            <h1 class="m-0 text-uppercase text-primary"><i class="fa fa-book-reader mr-3"></i>Edukate</h1>
+        </a>
+        <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse justify-content-between px-lg-3" id="navbarCollapse">
+            <div class="navbar-nav mx-auto py-0">
+                <a routerLink="" class="nav-item nav-link">Home</a>
+                <a *ngIf="isLogged()=='0' " routerLink="teacher" class="nav-item nav-link">Teacher</a>
+                <a *ngIf="isLogged() == '0' " routerLink="student" class="nav-item nav-link">Student</a>
+                <a *ngIf="isLogged() == '0' " routerLink="parent" class="nav-item nav-link">Parent</a>
+                <a *ngIf="isLogged() == '0' " routerLink="login" class="nav-item nav-link">Login</a>
+                <a *ngIf="isLogged() == 'admin' " routerLink="dashboardAdmin" class="nav-item nav-link">Dashboard Admin</a>
+                <a *ngIf="isLogged() == 'teacher' " routerLink="dashboardTeacher" class="nav-item nav-link">Dashboard Teacher</a>
+                <a *ngIf="isLogged() == 'student' " routerLink="dashboardStudent" class="nav-item nav-link">Dashboard Student</a>
+                <a *ngIf="isLogged() == 'parent' " routerLink="dashboardParent" class="nav-item nav-link">Dashboard Parent</a>
+                
+
+                
+            </div>
+            <a  *ngIf="isLogged() != '0' " href="" (click)="logOut()" class="btn btn-primary py-2 px-4 d-none d-lg-block">Log Out</a>
+        </div>
+    </nav>
+</div>

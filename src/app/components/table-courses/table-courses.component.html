@@ -1,0 +1,62 @@
+<div class="row mb-3">
+	<input  [disabled]="disabled" (click)="add()" type="button" class="d-flex justify-content-center w-25"
+		value="Add New">
+</div>
+
+<div class="container mb-3">
+	<input (click)="currentPage = 1 + 0" class="w-100" type="text" [(ngModel)]="search" placeholder="search item">
+</div>
+
+<table class="table table-striped mt-4">
+	<thead>
+		<tr>
+			<th scope="col">#</th>
+			<th scope="col">Course Name</th>
+			<th scope="col">Course duration</th>
+			<th scope="col">Teacher Full Name </th>
+			<th scope="col">Actions </th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr
+			*ngFor="let c of paginatedItems | myFilter:search:['name','period','idTeacher.firstName','idTeacher.lastName'];  let i=index ">
+			<th scope="row"></th>
+			<td>
+				{{c.name}}
+			</td>
+			<td>
+				{{c.duration}} {{c.period}}
+			</td>
+			<td>
+				{{c.idTeacher.firstName}} {{c.idTeacher.lastName}}
+			</td>
+			<td>
+				<input *ngIf="this.connectedUser.role == 'admin' || this.connectedUser.role == 'teacher'  "
+					(click)="openModal(c._id)" type="button" class="btn btn-warning btn-sm ml-3" value="EDIT">
+				<input *ngIf="this.connectedUser.role == 'admin' || this.connectedUser.role == 'teacher'  "
+					(click)="deleteCourse(i,c._id)" type="button" class="btn btn-danger btn-sm ml-3" value="DELETE">
+				<input *ngIf="this.connectedUser.role == 'student' "
+					 (click)="viewNote(c._id)" type="button" class="btn btn-warning btn-sm ml-3" value="Note">
+					
+				<input (click)="courseInfo(c._id)" type="button" class="btn btn-info btn-sm ml-3" value="VIEW">
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+
+<div   style="display: inline-flex; margin-left: 350px;">
+	<button class="form-control w-25 mr-3" (click)="currentPage = currentPage - 1"
+		[disabled]="currentPage === 1"> <== </button>
+
+
+	<div *ngFor="let num of range">
+		<button class="mr-3" (click)="currentPage = 1 + num-1">{{num}}</button>
+	</div>
+
+
+	<button class="form-control w-25" (click)="currentPage = currentPage + 1"
+		[disabled]="currentPage === totalPages"> ==> </button>
+</div>
+
+
